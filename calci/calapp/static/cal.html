@@ -1,105 +1,168 @@
+
+<!DOCTYPE html>
 <html>
-    <head>
-        <title> CALCULATOR</title>
-        <style>
-            .calc{
-                height: 600px;
-                width: 500px;
-                border-radius: 10px;
-                border-color:rgb(9, 9, 9);
-                border: 10px solid rgb(10, 10, 10);
-                background-image:url(bg7.webp);
-                background-repeat: no-repeat;
-                background-size: cover;
-             }
-            body{
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                height: 600px;
-                background-image: url(bg6.jpg);
-                background-repeat: no-repeat;
-                background-size: cover;
+<head>
+    <title>Simple Calculator</title>
 
-            }
-            h1{
-                text-align: center;
-                text-transform: capitalize;
-                text-shadow: 5px;
-                text-decoration-color:black;
-            }
-            .calculator{
-                width: 400px;
-                height: 30px;
-                text-align: right;
-                font-size: 20px;
-                margin: 30px auto;
-                
-                padding: 20px;
-                margin-bottom: 30px;
-                border: 4px solid;
-                border-color: blueviolet;
-                margin-right: 20px;
-                margin-left: 50px;
-                
-            }
-            .row input[type="button"]{
-                width: 80px;
-                height: 75px;
-                margin: 2px;
-                font-size: 18px;
-                border: 2px solid;
-                border-color: blueviolet;
-                
-            
-            }
-            .row{
-                display: flex;
-                justify-content: center;
-                gap: 8px;
-                margin-bottom: 8px;
-            }
-            .row input[value="="]{
-                background-color: green;
-            }
-            .row input[value="C"]{
-                background-color: red;
-            }
-        </style>
-    
-    </head>
-    <body>
-        <div class="calc">
-            <h1>SIMPLE CALCULATOR</h1>
-            <input type="text"class="calculator" id="cal">
-            <div class="row">
-                <input type="button" value="1" onclick="cal.value += '1'">
-                <input type="button" value="2" onclick="cal.value += '2'">
-                <input type="button" value="3" onclick="cal.value += '3'">
-                <input type="button" value="+" onclick="cal.value += '+'">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
 
-            </div>
-            <div class="row">
-                <input type="button" value="4" onclick="cal.value += '4'">
-                <input type="button" value="5" onclick="cal.value += '5'">
-                <input type="button" value="6" onclick="cal.value += '6'">
-                <input type="button" value="-" onclick="cal.value += '-'">
+        .calculator {
+            background: #222;
+            padding: 25px;
+            border-radius: 15px;
+            width: 300px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
 
-            </div>
-             <div class="row">
-                <input type="button" value="7" onclick="cal.value += '7'">
-                <input type="button" value="8" onclick="cal.value += '8'">
-                <input type="button" value="9" onclick="cal.value += '9'">
-                <input type="button" value="" onclick="cal.value += ''">
+        h2 {
+            color: white;
+            text-align: center;
+        }
 
-            </div>
-             <div class="row">
-                <input type="button" value="0" onclick="cal.value += '0'">
-                <input type="button" value="=" onclick="cal.value = eval(cal.value)">
-                <input type="button" value="C" onclick="cal.value = ''">
-                <input type="button" value="/" onclick="cal.value = '/'">
+        #display {
+            width: 100%;
+            height: 60px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #eee;
+            font-size: 25px;
+            text-align: right;
+            padding: 10px;
+        }
 
-            </div>
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            height: 55px;
+            border: none;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+            background: #444;
+            color: white;
+        }
+
+        button:hover {
+            background: #666;
+        }
+
+        .operator {
+            background: #ff9500;
+        }
+
+        .clear {
+            background: #e74c3c;
+        }
+
+        .equal {
+            background: #27ae60;
+            grid-column: span 2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>Calculator</h2>
+
+        <input type="text" id="display" readonly>
+
+        <div class="buttons">
+
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="appendValue('/')">÷</button>
+            <button class="operator" onclick="appendValue('*')">×</button>
+
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button class="operator" onclick="appendValue('-')">−</button>
+
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button class="operator" onclick="appendValue('+')">+</button>
+
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button onclick="appendValue('.')">.</button>
+
+            <button onclick="appendValue('0')">0</button>
+            <button class="equal" onclick="calculate()">=</button>
+
         </div>
-    </body>
+    </div>
+
+    <script>
+
+        let display = document.getElementById("display");
+
+        function appendValue(value) {
+            if (display.value === "Error") {
+                display.value = "";
+            }
+            display.value += value;
+        }
+
+        function clearDisplay() {
+            display.value = "";
+        }
+
+        function deleteLast() {
+            display.value = display.value.slice(0, -1);
+        }
+
+        function calculate() {
+            try {
+                let expression = display.value;
+
+                if (expression === "") {
+                    return;
+                }
+
+                if (!/^[0-9+\-*/.() ]+$/.test(expression)) {
+                    throw new Error("Invalid Input");
+                }
+
+                if (/\/\s*0+(?:\.0*)?(?![0-9.])/.test(expression)) {
+                    throw new Error("Cannot divide by zero");
+                }
+
+                let result = Function(
+                    '"use strict"; return (' + expression + ')'
+                )();
+
+                if (!Number.isFinite(result)) {
+                    throw new Error("Invalid Operation");
+                }
+
+                display.value = Number(result.toFixed(10)).toString();
+
+            } catch (error) {
+                display.value = "Error";
+            }
+        }
+
+    </script>
+
+</body>
 </html>
